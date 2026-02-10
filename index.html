@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Biraj Thapa - CS Student</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      padding: 100px 0 80px;
+      text-align: center;
+    }
+
+    .profile-photo {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid white;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.18);
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #0f172a;
+    }
+
+    .tagline {
+      font-size: 1.25rem;
+      color: #475569;
+      font-weight: 300;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    h2 {
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 2.2rem;
+      color: #2563eb;          /* ← Blue heading */
+      text-align: center;
+    }
+
+    .about-text {
+      font-size: 1.1rem;
+      color: #475569;
+      max-width: 640px;
+      margin: 0 auto 2rem;
+      text-align: center;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 1.2rem;
+      text-align: center;
+    }
+
+    .skill-item {
+      background: white;
+      padding: 1.4rem 1rem;
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+      transition: all 0.15s ease;
+      border: 1px solid #e2e8f0;
+    }
+
+    .skill-item:hover {
+      transform: translateY(-5px);
+      border-color: #2563eb;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.12);
+    }
+
+    .skill-name {
+      font-weight: 500;
+      margin-top: 0.8rem;
+      color: #1e293b;
+    }
+
+    .projects-grid {
+      display: grid;
+      gap: 2rem;
+    }
+
+    .project-card {
+      background: white;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.07);
+      transition: all 0.18s ease;
+      border: 1px solid #e2e8f0;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.14);
+      border-color: #2563eb40;
+    }
+
+    .project-img-placeholder {
+      height: 180px;
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #3b82f6;
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+
+    .project-content {
+      padding: 1.6rem;
+    }
+
+    .project-title {
+      font-size: 1.35rem;
+      margin-bottom: 0.6rem;
+      color: #2563eb;
+    }
+
+    .project-desc {
+      color: #475569;
+      font-size: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+    }
+
+    .tag {
+      background: #eff6ff;
+      color: #2563eb;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+    }
+
+    .contact-section {
+      text-align: center;
+      background: white;
+      padding: 5rem 1.5rem;
+      margin: 3rem 0;
+      border-radius: 20px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+      border: 1px solid #e0f2fe;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-links a {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1.15rem;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+
+    .contact-links a:hover {
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    footer {
+      text-align: center;
+      padding: 4rem 0 5rem;
+      color: #64748b;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 600px) {
+      .profile-photo { width: 120px; height: 120px; }
+      h1 { font-size: 2.4rem; }
+      header { padding: 80px 0 60px; }
+      section { padding: 60px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <!-- Replace this src with your actual photo URL -->
+      <img 
+        src="photo.jpeg"
+        alt="Biraj Thapa" 
+        class="profile-photo"
+      >
+      <h1>Biraj Thapa</h1>
+      <p class="tagline">
+        Hi, I’m a CS student learning web development and programming.
+      </p>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="container">
+      <h2>About Me</h2>
+      <p class="about-text">
+        I'm a Computer Science student who loves turning ideas into code.<br>
+        Currently exploring web development (HTML, CSS, JavaScript) and Python.<br><br>
+        I enjoy building small tools, solving coding problems, and slowly discovering how the digital world works.
+      </p>
+    </div>
+  </section>
+
+  <section id="skills" style="background:#f1f5f9;">
+    <div class="container">
+      <h2>Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-item"><div class="skill-name">HTML5</div></div>
+        <div class="skill-item"><div class="skill-name">CSS3</div></div>
+        <div class="skill-item"><div class="skill-name">JavaScript</div></div>
+        <div class="skill-item"><div class="skill-name">Python</div></div>
+        <div class="skill-item"><div class="skill-name">Git & GitHub</div></div>
+        <div class="skill-item"><div class="skill-name">VS Code</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <h2>Projects</h2>
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <div class="project-img-placeholder">To-Do List App</div>
+          <div class="project-content">
+            <h3 class="project-title">Interactive To-Do List</h3>
+            <p class="project-desc">
+              Clean task manager with add, delete, complete & save to browser features.
+            </p>
+            <div class="tags">
+              <span class="tag">JavaScript</span>
+              <span class="tag">LocalStorage</span>
+              <span class="tag">HTML + CSS</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-img-placeholder">Weather Card</div>
+          <div class="project-content">
+            <h3 class="project-title">City Weather Display</h3>
+            <p class="project-desc">
+              Real-time weather info using a free API. My first project with fetch & async/await.
+            </p>
+            <div class="tags">
+              <span class="tag">API</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">Fetch</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-img-placeholder">Portfolio Site</div>
+          <div class="project-content">
+            <h3 class="project-title">This Portfolio</h3>
+            <p class="project-desc">
+              Responsive single-page portfolio made only with HTML & CSS — you're looking at it!
+            </p>
+            <div class="tags">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">Responsive</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="contact-section">
+        <h2>Get in Touch</h2>
+        <p style="color:#475569; margin:1.4rem 0 2.5rem; font-size:1.1rem;">
+          Feel free to reach out — whether it's about code, projects, or just saying hi!
+        </p>
+
+        <div class="contact-links">
+          <a href="mailto:biraj.thapa@example.com">Email</a>
+          <a href="https://github.com/yourusername" target="_blank">GitHub</a>
+          <a href="https://twitter.com/yourusername" target="_blank">Twitter / X</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Biraj Thapa • Made with vanilla HTML & CSS</p>
+    </div>
+  </footer>
+
+</body>
+</html>
